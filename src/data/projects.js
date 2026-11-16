@@ -29,7 +29,7 @@ export const projects = [
       "CNN-based image classifier distinguishing between 5 dog breeds (Golden Retriever, Labrador, German Shepherd, Poodle, Beagle) with 92% accuracy. Trained on 926 labeled images using transfer learning with MobileNetV2 architecture and data augmentation techniques.",
     image: "/projects/project3.png",
     tags: ["TensorFlow", "CNN", "Python", "Keras", "OpenCV"],
-    link: "",
+    link: "https://pawvision-ai.streamlit.app/",
     github: "https://github.com/AshenKavisha/Image-Classification",
     featured: true,
   },
