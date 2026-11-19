@@ -49,7 +49,7 @@ export const projects = [
       "Full-stack ASP.NET Core MVC web application that integrates NASA's Astronomy Picture of the Day (APOD) API to fetch and display astronomy images and videos. Features SQL Server database storage using raw ADO.NET, duplicate prevention, parameterized SQL queries, and a responsive Bootstrap gallery.",
     image: "/projects/project7.png",
     tags: ["ASP.NET Core", "C#", "SQL Server", "ADO.NET", "NASA API", "Bootstrap"],
-    link: "",
+    link: "https://nasa-apod-gallery-2026-f0huc6h7bra2hye9.eastasia-01.azurewebsites.net/",
     github: "https://github.com/AshenKavisha/nasa-apod-gallery",
     featured: true,
   },
