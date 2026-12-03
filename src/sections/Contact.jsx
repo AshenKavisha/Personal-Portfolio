@@ -27,7 +27,7 @@ const contactInfo = [
     icon: MapPin,
     label: "Location",
     value: "Colombo, Sri Lanka",
-    href: "#",
+    href: "https://www.google.com/maps/search/?api=1&query=Colombo%2C+Sri+Lanka",
   },
 ];
 
@@ -43,50 +43,81 @@ export const Contact = () => {
     message: "",
   });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    setIsLoading(true);
-    setSubmitStatus({ type: null, message: "" });
-    try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  if (isLoading) return;
 
-      if (!serviceId || !templateId || !publicKey) {
-        throw new Error(
-          "EmailJS configuration is missing. Please check your environment variables."
-        );
-      }
+  const name = formData.name.trim();
+  const email = formData.email.trim();
+  const message = formData.message.trim();
 
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          time: new Date().toLocaleString(),
-        },
-        publicKey
-      );
+  // Validate form inputs
+  if (!name || !email || !message) {
+    setSubmitStatus({
+      type: "error",
+      message: "Please fill in all fields.",
+    });
+    return;
+  }
 
-      setSubmitStatus({
-        type: "success",
-        message: "Message sent successfully! I'll get back to you soon.",
-      });
-      setFormData({ name: "", email: "", message: "" });
-    } catch (error) {
-      console.error("EmailJS error:", error);
-      setSubmitStatus({
-        type: "error",
-        message:
-          error.text || "Failed to send message. Please try again later.",
-      });
-    } finally {
-      setIsLoading(false);
+  if (message.length < 10) {
+    setSubmitStatus({
+      type: "error",
+      message: "Please enter at least 10 characters.",
+    });
+    return;
+  }
+
+  setIsLoading(true);
+  setSubmitStatus({ type: null, message: "" });
+
+  try {
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      throw new Error("EmailJS configuration is missing.");
     }
-  };
+
+    await emailjs.send(
+      serviceId,
+      templateId,
+      {
+        name: name,
+        email: email,
+        message: message,
+        time: new Date().toLocaleString(),
+      },
+      publicKey
+    );
+
+    setSubmitStatus({
+      type: "success",
+      message: "Message sent successfully! I'll get back to you soon.",
+    });
+
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+
+  } catch (error) {
+    console.error("EmailJS error:", error);
+
+    setSubmitStatus({
+      type: "error",
+      message: "Failed to send message. Please try again later.",
+    });
+
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
   return (
     <section id="contact" className="py-32 relative overflow-hidden">
@@ -126,6 +157,10 @@ export const Contact = () => {
                 <input
                   id="name"
                   type="text"
+                  name="name"
+                  autoComplete="name"
+                  maxLength={100}
+                  disabled={isLoading}
                   required
                   placeholder="Your name..."
                   value={formData.name}
@@ -145,8 +180,12 @@ export const Contact = () => {
                 </label>
                 <input
                   id="email"
-                  type="email"
-                  required
+type="email"
+name="email"
+autoComplete="email"
+maxLength={254}
+disabled={isLoading}
+required
                   placeholder="your@email.com"
                   value={formData.email}
                   onChange={(e) =>
@@ -165,8 +204,12 @@ export const Contact = () => {
                 </label>
                 <textarea
                   id="message"
-                  rows={5}
-                  required
+                  name="message"
+                   rows={5}
+                 minLength={10}
+                  maxLength={2000}
+                  disabled={isLoading}
+                   required
                   value={formData.message}
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
@@ -174,6 +217,9 @@ export const Contact = () => {
                   placeholder="Your message..."
                   className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
                 />
+                <p className="text-xs text-muted-foreground text-right mt-2">
+  {formData.message.length}/2000 characters
+</p>
               </div>
 
               <Button
@@ -194,6 +240,7 @@ export const Contact = () => {
 
               {submitStatus.type && (
                 <div
+                role={submitStatus.type === "error" ? "alert" : "status"}
                   className={`flex items-center gap-3
                      p-4 rounded-xl ${
                        submitStatus.type === "success"

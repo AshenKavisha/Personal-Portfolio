@@ -15,7 +15,7 @@ const navLinks = [
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -24,7 +24,9 @@ export const Navbar = () => {
   }, []);
 
   const linkClass = (to) =>
-    to === pathname ? "text-primary" : "text-muted-foreground hover:text-foreground";
+  to === `${pathname}${hash}`
+    ? "text-primary"
+    : "text-muted-foreground hover:text-foreground";
 
   return (
     <header

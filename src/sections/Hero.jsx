@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
+import { projects } from "@/data/projects";
 
 const skills = [
   "Python",
@@ -109,19 +110,21 @@ export const Hero = () => {
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
-              <a href="#contact">
-                <Button size="lg">
-                  Contact Me <ArrowRight className="w-5 h-5" />
-                </Button>
-              </a>
-              <a href="/cv.pdf" download="Ashen_Kavisha_CV.pdf">
-                <AnimatedBorderButton>
-                  <Download className="w-5 h-5" />
-                  Download CV
-                </AnimatedBorderButton>
-              </a>
-            </div>
+            {/* CTAs */}
+<div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
+  <Button as="a" href="#contact" size="lg">
+    Contact Me <ArrowRight className="w-5 h-5" />
+  </Button>
+
+  <AnimatedBorderButton
+    as="a"
+    href="/cv.pdf"
+    download="Ashen_Kavisha_CV.pdf"
+  >
+    <Download className="w-5 h-5" />
+    Download CV
+  </AnimatedBorderButton>
+</div>
 
             {/* Social Links */}
             <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
@@ -173,7 +176,9 @@ export const Hero = () => {
                 </div>
                 {/* Stats Badge */}
                 <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
-                  <div className="text-2xl font-bold text-primary">10+</div>
+                  <div className="text-2xl font-bold text-primary">
+            {projects.length}
+          </div>
                   <div className="text-xs text-muted-foreground">
                     Projects Built
                   </div>
@@ -242,22 +247,26 @@ export const Hero = () => {
       </div>
 
       <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 
-      animate-fade-in animation-delay-800"
-      >
-        <button
-          type="button"
-          onClick={() =>
-            document
-              .querySelector("#about")
-              ?.scrollIntoView({ behavior: "smooth" })
-          }
-          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group cursor-pointer"
-        >
-          
-          
-        </button>
-      </div>
+  className="absolute bottom-8 left-1/2 -translate-x-1/2
+  animate-fade-in animation-delay-800"
+>
+  <button
+    type="button"
+    aria-label="Scroll to About Me"
+    onClick={() =>
+      document
+        .querySelector("#about")
+        ?.scrollIntoView({ behavior: "smooth" })
+    }
+    className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group cursor-pointer"
+  >
+    <span className="text-xs uppercase tracking-wider">
+      Scroll to explore
+    </span>
+
+    <ChevronDown className="w-5 h-5 animate-bounce" />
+  </button>
+</div>
     </section>
   );
 };
