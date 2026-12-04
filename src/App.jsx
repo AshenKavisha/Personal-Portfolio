@@ -17,6 +17,7 @@ import { Testimonials } from "@/sections/Testimonials";
 import { Contact } from "@/sections/Contact";
 import { Certifications } from "@/sections/Certifications";
 import { AllCertifications } from "@/sections/AllCertifications";
+import { Skills } from "@/sections/Skills";
 
 // Scrolls to the #section in the URL, or to the top on a normal page change.
 // React Router doesn't do this on its own.
@@ -56,6 +57,7 @@ function App() {
                   <Projects />
                   <Experience />
                   <Certifications />
+                  <Skills />
                   <Testimonials />
                   <Contact />
                 </>

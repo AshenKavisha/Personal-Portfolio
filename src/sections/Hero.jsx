@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Button } from "@/components/Button";
 import {
   ArrowRight,
@@ -8,33 +8,12 @@ import {
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
 import { projects } from "@/data/projects";
+import { skills as technicalSkills } from "@/data/skills";
 
-const skills = [
-  "Python",
-  "Java",
-  "JavaScript",
-  "C#",
-  "Kotlin",
-  "C++",
-  "React",
-  "React Native",
-  "Node.js",
-  "Express.js",
-  "Next.js",
-  "Spring Boot",
-  "Tailwind CSS",
-  "MongoDB",
-  "MySQL",
-  "MSSQL",
-  "PostgreSQL",
-  "TensorFlow / Keras",
-  "Docker",
-  "Git",
-  "GitHub Actions",
-];
+
 
 export const Hero = () => {
-  const [showAllSkills, setShowAllSkills] = useState(false);
+  
 
   // Generated once, so the dots don't jump around when the skills toggle re-renders
   const dots = useMemo(
@@ -194,7 +173,7 @@ export const Hero = () => {
             Technologies I work with
           </p>
 
-          {!showAllSkills ? (
+          
             <div className="relative overflow-hidden">
               <div
                 className="absolute left-0 top-0 bottom-0 w-32
@@ -204,45 +183,70 @@ export const Hero = () => {
                 className="absolute right-0 top-0 bottom-0 w-32
                bg-gradient-to-l from-background to-transparent z-10"
               />
-              <div className="flex animate-marquee">
-                {[...skills, ...skills].map((skill, idx) => (
-                  <div key={idx} className="flex-shrink-0 px-8 py-4">
-                    <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
-                      {skill}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              
+<div className="flex animate-marquee">
+  {[...technicalSkills, ...technicalSkills].map((skill, idx) => (
+    <div
+      key={idx}
+      className="
+        group flex-shrink-0 px-8 py-4
+        flex flex-col items-center justify-center gap-3
+      "
+    >
+      {/* Technology Logo */}
+      <img
+        src={skill.logo}
+        alt={`${skill.name} logo`}
+        draggable={false}
+        onError={(event) => {
+          event.currentTarget.style.visibility = "hidden";
+        }}
+        className={`
+          w-10 h-10 md:w-12 md:h-12
+          object-contain
+          opacity-70
+          group-hover:opacity-100
+          group-hover:scale-110
+          transition-all duration-300
+          ${
+            ["GitHub", "Express.js", "Next.js"].includes(skill.name)
+              ? "brightness-0 invert"
+              : ""
+          }
+        `}
+      />
+
+      {/* Technology Name */}
+      <span
+        className="
+          text-sm md:text-base font-semibold
+          text-muted-foreground
+          group-hover:text-primary
+          transition-colors duration-300
+          whitespace-nowrap
+        "
+      >
+        {skill.name}
+      </span>
+    </div>
+  ))}
+</div>
+
             </div>
-          ) : (
-            <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto animate-fade-in">
-              {skills.map((skill, idx) => (
-                <span
-                  key={idx}
-                  className="px-4 py-2 rounded-full glass text-sm font-medium text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          )}
+
 
           {/* Expand/Collapse Skills Toggle */}
-          <button
-            type="button"
-            onClick={() => setShowAllSkills((prev) => !prev)}
-            aria-expanded={showAllSkills}
-            className="flex flex-col items-center gap-1 mx-auto mt-6 text-muted-foreground hover:text-primary transition-colors group cursor-pointer"
-          >
-            <span className="text-xs uppercase tracking-wider">
-              {showAllSkills ? "Show less" : "See all skills"}
-            </span>
-            <ChevronDown
-              className={`w-5 h-5 transition-transform duration-300 ${
-                showAllSkills ? "rotate-180" : "animate-bounce"
-              }`}
-            />
-          </button>
+          {/* Navigate to Technical Skills Section */}
+<a
+  href="/#skills"
+  className="flex flex-col items-center gap-1 mx-auto mt-6 text-muted-foreground hover:text-primary transition-colors group cursor-pointer"
+>
+  <span className="text-xs uppercase tracking-wider">
+    See all skills
+  </span>
+
+  <ChevronDown className="w-5 h-5 animate-bounce" />
+</a>
         </div>
       </div>
 

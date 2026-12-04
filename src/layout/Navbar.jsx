@@ -10,6 +10,7 @@ const navLinks = [
   { to: "/all-projects", label: "Projects" },
   { to: "/#experience", label: "Experience" },
   { to: "/#certifications", label: "Certifications" },
+  { to: "/#skills", label: "Skills" },
   { to: "/#contact", label: "Contact Me" },
 ];
 
