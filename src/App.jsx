@@ -1,4 +1,6 @@
+
 import { useEffect } from "react";
+
 import {
   BrowserRouter as Router,
   Routes,
@@ -6,48 +8,95 @@ import {
   Navigate,
   useLocation,
 } from "react-router-dom";
+
+// Layout Components
 import { Navbar } from "@/layout/Navbar";
 import { Footer } from "@/layout/Footer";
+
+// Homepage Sections
 import { Hero } from "@/sections/Hero";
 import { About } from "@/sections/About";
 import { Projects } from "@/sections/Projects";
-import { AllProjects } from "@/sections/AllProjects";
 import { Experience } from "@/sections/Experience";
+import { Certifications } from "@/sections/Certifications";
+import { Skills } from "@/sections/Skills";
+import { Achievements } from "@/sections/Achievements";
 import { Testimonials } from "@/sections/Testimonials";
 import { Contact } from "@/sections/Contact";
-import { Certifications } from "@/sections/Certifications";
-import { AllCertifications } from "@/sections/AllCertifications";
-import { Skills } from "@/sections/Skills";
 
-// Scrolls to the #section in the URL, or to the top on a normal page change.
-// React Router doesn't do this on its own.
+// Individual Pages
+import { AllProjects } from "@/sections/AllProjects";
+import { AllCertifications } from "@/sections/AllCertifications";
+import { ProjectDetails } from "@/sections/ProjectDetails";
+
+
+// ==========================================
+// SCROLL MANAGER
+// ==========================================
+
 const ScrollManager = () => {
-  const { key, hash } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+
+    // Scroll to the top when navigating to another page
     if (!hash) {
-      window.scrollTo({ top: 0 });
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant",
+      });
+
       return;
     }
+
+    // Scroll to a specific section
     const timer = setTimeout(() => {
-      document
-        .getElementById(hash.slice(1))
-        ?.scrollIntoView({ behavior: "smooth" });
+      const sectionId = hash.slice(1);
+
+      const section = document.getElementById(sectionId);
+
+      if (section) {
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        section.scrollIntoView({
+          behavior: reducedMotion ? "instant" : "smooth",
+          block: "start",
+        });
+      }
     }, 50);
+
     return () => clearTimeout(timer);
-  }, [key, hash]);
+
+  }, [pathname, hash]);
 
   return null;
 };
 
+
+// ==========================================
+// MAIN APPLICATION
+// ==========================================
+
 function App() {
   return (
     <Router>
+
       <ScrollManager />
+
       <div className="min-h-screen overflow-x-hidden">
+
+        {/* Navigation */}
         <Navbar />
+
+        {/* Main Page Content */}
         <main>
+
           <Routes>
+
+            {/* Homepage */}
             <Route
               path="/"
               element={
@@ -58,21 +107,46 @@ function App() {
                   <Experience />
                   <Certifications />
                   <Skills />
+                  <Achievements />
                   <Testimonials />
                   <Contact />
                 </>
               }
             />
-            <Route path="/all-projects" element={<AllProjects />} />
+
+            {/* Complete Project Portfolio */}
             <Route
-            path="/all-certifications"
-            element={<AllCertifications />}
+              path="/all-projects"
+              element={<AllProjects />}
             />
-            <Route path="*" element={<Navigate to="/" replace />} />
+
+            {/* Complete Certifications Page */}
+            <Route
+              path="/all-certifications"
+              element={<AllCertifications />}
+            />
+
+            {/* Dynamic Project Details Page */}
+            <Route
+              path="/projects/:slug"
+              element={<ProjectDetails />}
+            />
+
+            {/* Invalid URL Redirect */}
+            <Route
+              path="*"
+              element={<Navigate to="/" replace />}
+            />
+
           </Routes>
+
         </main>
+
+        {/* Footer */}
         <Footer />
+
       </div>
+
     </Router>
   );
 }

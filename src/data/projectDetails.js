@@ -1,0 +1,512 @@
+
+export const projectDetails = {
+  // ==========================================
+  // 01. ASSIGNMENT SERVICE
+  // ==========================================
+
+  "assignment-service": {
+    tagline:
+      "A centralized platform for managing academic assignments and grading workflows.",
+
+    problem:
+      "Managing assignments, submissions, grading, and communication between students and faculty can become complicated when information is distributed across multiple systems.",
+
+    solution:
+      "A full-stack assignment management platform that centralizes academic workflows through role-based dashboards for students, faculty, and administrators.",
+
+    features: [
+      "Role-based user authentication",
+      "Student, faculty, and administrator dashboards",
+      "Assignment creation and submission",
+      "Automated handover notifications",
+      "Assignment grading workflows",
+      "Administrative course management",
+    ],
+
+    contributions: [],
+
+    workflow: [
+      "React User Interface",
+      "REST API Requests",
+      "Spring Boot Backend",
+      "JWT Authentication and Business Logic",
+      "PostgreSQL Database",
+    ],
+
+    metrics: [
+      { value: "3", label: "User Roles" },
+      { value: "REST", label: "API Architecture" },
+      { value: "JWT", label: "Authentication" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project1.png",
+        caption: "AssignmentService application overview",
+      },
+    ],
+  },
+
+  // ==========================================
+  // 02. BANK MARKETING PREDICTION
+  // ==========================================
+
+  "bank-marketing-prediction": {
+    tagline:
+      "Machine learning-powered customer prioritization for bank marketing campaigns.",
+
+    projectType: "Group Project",
+
+    problem:
+      "Bank call centres need to identify customers who are most likely to subscribe to a term deposit instead of contacting every customer without prioritization.",
+
+    solution:
+      "A machine learning-based prediction and call planning application that estimates customer subscription likelihood and organizes customers into ten priority groups.",
+
+    features: [
+      "Term deposit subscription prediction",
+      "Customer priority ranking",
+      "Feature engineering and preprocessing",
+      "Customer classification into 10 priority groups",
+      "Interactive Streamlit application",
+      "Demo customer predictions",
+      "Bulk CSV upload",
+    ],
+
+    contributions: [
+      "Performed feature engineering and data preprocessing.",
+      "Created 8 new features from the original dataset.",
+      "Reduced 68 encoded columns to 30 informative features.",
+      "Deployed the interactive Streamlit application.",
+    ],
+
+    workflow: [
+      "UCI Bank Marketing Dataset",
+      "Data Preprocessing",
+      "Feature Engineering",
+      "Feature Selection",
+      "Machine Learning Prediction",
+      "Customer Priority Ranking",
+      "Streamlit Application",
+    ],
+
+    metrics: [
+      { value: "45,211", label: "Dataset Records" },
+      { value: "8", label: "Engineered Features" },
+      { value: "68 → 30", label: "Feature Reduction" },
+      { value: "10", label: "Priority Groups" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project10.png",
+        caption: "Bank marketing prediction and call planner",
+      },
+    ],
+  },
+
+  // ==========================================
+  // 03. DOG BREED CLASSIFIER
+  // ==========================================
+
+  "dog-breed-classifier": {
+    tagline:
+      "Deep learning-based dog breed recognition using MobileNetV2 transfer learning.",
+
+    problem:
+      "Identifying dog breeds from images can be challenging because different breeds may share similar visual characteristics.",
+
+    solution:
+      "A convolutional neural network-based image classification system that uses transfer learning and data augmentation to distinguish between five dog breeds.",
+
+    features: [
+      "Image-based dog breed classification",
+      "MobileNetV2 transfer learning",
+      "Convolutional neural network architecture",
+      "Image preprocessing",
+      "Data augmentation",
+      "Support for five dog breeds",
+    ],
+
+    contributions: [],
+
+    workflow: [
+      "Labeled Image Dataset",
+      "Image Preprocessing",
+      "Data Augmentation",
+      "MobileNetV2 Transfer Learning",
+      "Model Training and Evaluation",
+      "Dog Breed Classification",
+    ],
+
+    metrics: [
+      { value: "92%", label: "Model Accuracy" },
+      { value: "926", label: "Labeled Images" },
+      { value: "5", label: "Dog Breeds" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project3.png",
+        caption: "Dog breed classification application",
+      },
+    ],
+  },
+
+  // ==========================================
+  // 04. E-LIBRARY MOBILE APP
+  // ==========================================
+
+  "e-library-mobile-app": {
+    tagline:
+      "A cross-platform mobile application for digital library management.",
+
+    problem:
+      "Traditional library management processes can make browsing, borrowing, returning, and tracking books inconvenient for users.",
+
+    solution:
+      "A cross-platform mobile application that provides digital access to library collections and supports borrowing, returning, reading progress, and administrative inventory management.",
+
+    features: [
+      "Cross-platform mobile interface",
+      "User authentication",
+      "Book browsing and searching",
+      "Book filtering",
+      "Digital checkout and return",
+      "Reading progress tracking",
+      "Administrative inventory dashboard",
+    ],
+
+    contributions: [],
+
+    workflow: [
+      "React Native Mobile Application",
+      "Node.js and Express Backend",
+      "JWT Authentication",
+      "Library Management Logic",
+      "MongoDB Database",
+    ],
+
+    metrics: [
+      { value: "Mobile", label: "Application Type" },
+      { value: "JWT", label: "Authentication" },
+      { value: "NoSQL", label: "Database Type" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project4.png",
+        caption: "E-Library mobile application interface",
+      },
+    ],
+  },
+
+  // ==========================================
+  // 05. NASA APOD GALLERY
+  // ==========================================
+
+  "nasa-apod-gallery": {
+    tagline:
+      "An astronomy media gallery powered by NASA's Astronomy Picture of the Day API.",
+
+    problem:
+      "Astronomy enthusiasts need a convenient interface to explore astronomy images and videos while maintaining an organized collection of retrieved media.",
+
+    solution:
+      "An ASP.NET Core MVC application that retrieves astronomy media from NASA's APOD API and stores records in SQL Server using raw ADO.NET.",
+
+    features: [
+      "NASA APOD API integration",
+      "Astronomy image and video display",
+      "SQL Server database storage",
+      "Raw ADO.NET database operations",
+      "Duplicate record prevention",
+      "Parameterized SQL queries",
+      "Responsive Bootstrap gallery",
+    ],
+
+    contributions: [],
+
+    workflow: [
+      "ASP.NET Core MVC Application",
+      "NASA APOD API Request",
+      "Astronomy Data Retrieval",
+      "Duplicate Validation",
+      "ADO.NET Database Operations",
+      "SQL Server Storage",
+      "Responsive Gallery Display",
+    ],
+
+    metrics: [
+      { value: "MVC", label: "Architecture" },
+      { value: "ADO.NET", label: "Data Access" },
+      { value: "REST", label: "API Integration" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project7.png",
+        caption: "NASA Astronomy Picture of the Day gallery",
+      },
+    ],
+  },
+
+  // ==========================================
+  // 06. CI/CD PIPELINE
+  // ==========================================
+
+  "cicd-pipeline-aws": {
+    tagline:
+      "Automated application delivery using Jenkins, Docker, SonarQube, and AWS.",
+
+    problem:
+      "Manual application deployment can introduce repetitive tasks, inconsistent environments, and delays in delivering software updates.",
+
+    solution:
+      "An automated CI/CD pipeline that integrates source control, code quality analysis, containerization, image publishing, and cloud deployment.",
+
+    features: [
+      "GitHub webhook integration",
+      "Jenkins pipeline automation",
+      "SonarQube code quality analysis",
+      "Docker containerization",
+      "Docker Hub image publishing",
+      "SSH-based deployment",
+      "AWS EC2 infrastructure",
+      "React and Node.js application deployment",
+    ],
+
+    contributions: [],
+
+    workflow: [
+      "GitHub Repository",
+      "GitHub Webhook",
+      "Jenkins Pipeline",
+      "SonarQube Code Analysis",
+      "Docker Image Build",
+      "Docker Hub Publishing",
+      "SSH Deployment",
+      "AWS EC2 Application Hosting",
+    ],
+
+    metrics: [
+      { value: "3", label: "EC2 Instances" },
+      { value: "CI/CD", label: "Deployment Pipeline" },
+      { value: "Docker", label: "Containerization" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project6.png",
+        caption: "Automated CI/CD pipeline architecture",
+      },
+    ],
+  },
+
+  // ==========================================
+  // 07. IPO PROFITABILITY PREDICTION
+  // ==========================================
+
+  "ipo-profitability-prediction": {
+    tagline:
+      "Neural network-based prediction of IPO listing-day profitability.",
+
+    problem:
+      "IPO listing-day profitability is influenced by multiple financial, market, and macroeconomic factors, making prediction challenging.",
+
+    solution:
+      "A five-layer feedforward neural network that analyzes historical IPO data and relevant financial indicators to predict listing-day profitability.",
+
+    features: [
+      "Historical IPO data analysis",
+      "Financial feature preprocessing",
+      "Feedforward neural network",
+      "Technical indicator analysis",
+      "Market sentiment inputs",
+      "Macroeconomic feature inputs",
+      "Listing profitability prediction",
+    ],
+
+    contributions: [],
+
+    workflow: [
+      "Historical IPO Dataset",
+      "Data Preprocessing",
+      "Financial Feature Preparation",
+      "Neural Network Training",
+      "Model Evaluation",
+      "Profitability Prediction",
+    ],
+
+    metrics: [
+      { value: "87%", label: "Model Accuracy" },
+      { value: "318", label: "Historical IPOs" },
+      { value: "5", label: "Network Layers" },
+      { value: "2015–2023", label: "Dataset Period" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project2.png",
+        caption: "IPO profitability prediction project",
+      },
+    ],
+  },
+
+  // ==========================================
+  // 08. REAL-TIME CHAT APPLICATION
+  // ==========================================
+
+  "real-time-chat-application": {
+    tagline:
+      "A responsive messaging platform with real-time communication.",
+
+    problem:
+      "Traditional request-response communication is not ideal for instant messaging applications that require immediate message delivery and live interaction.",
+
+    solution:
+      "A real-time chat application using WebSocket-based communication through Socket.io, with room-based messaging and persistent message storage.",
+
+    features: [
+      "Real-time messaging",
+      "Room-based communication",
+      "User authentication",
+      "Persistent message storage",
+      "Typing indicators",
+      "Responsive mobile and desktop interface",
+    ],
+
+    contributions: [],
+
+    workflow: [
+      "React Chat Interface",
+      "Socket.io Communication",
+      "Node.js Backend",
+      "Message Processing",
+      "MongoDB Message Storage",
+      "Real-Time Message Delivery",
+    ],
+
+    metrics: [
+      { value: "Real-Time", label: "Communication" },
+      { value: "Socket.io", label: "Messaging Technology" },
+      { value: "NoSQL", label: "Message Storage" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project5.png",
+        caption: "Real-time chat application interface",
+      },
+    ],
+  },
+
+  // ==========================================
+  // 09. RETAIL BANKING DWBI
+  // ==========================================
+
+  "retail-banking-dwbi": {
+    tagline:
+      "An end-to-end banking data warehouse and business intelligence solution.",
+
+    problem:
+      "Raw banking transaction and loan data can be difficult to analyze efficiently without structured data integration, transformation, and reporting.",
+
+    solution:
+      "A dimensional data warehouse that integrates banking data through ETL pipelines and provides analytical insights through SQL data marts and interactive Power BI dashboards.",
+
+    features: [
+      "ETL data integration pipelines",
+      "Dimensional data warehouse",
+      "Transaction and loan fact tables",
+      "Incremental data loading",
+      "SQL-based analytical data marts",
+      "Data validation and reconciliation",
+      "Interactive Power BI dashboards",
+      "Financial and regional performance analysis",
+    ],
+
+    contributions: [],
+
+    workflow: [
+      "Czech Financial Dataset",
+      "Data Extraction",
+      "Data Transformation and Validation",
+      "Dimensional Data Warehouse",
+      "SQL Data Marts",
+      "Power BI Dashboards",
+      "Business Intelligence Insights",
+    ],
+
+    metrics: [
+      { value: "ETL", label: "Data Integration" },
+      { value: "2", label: "Fact Table Types" },
+      { value: "Power BI", label: "Visualization" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project8.png",
+        caption: "Retail banking data warehouse and BI solution",
+      },
+    ],
+  },
+
+  // ==========================================
+  // 10. NEXTGENEDU AI
+  // ==========================================
+
+  "nextgenedu-ai": {
+    tagline:
+      "Data-driven university admission analysis and applicant decision support.",
+
+    problem:
+      "University admission decisions involve multiple applicant characteristics, making consistent evaluation and shortlisting challenging.",
+
+    solution:
+      "A statistical analysis and predictive decision-support application that combines analytical models, applicant ranking, interactive visualizations, and configurable shortlisting.",
+
+    features: [
+      "Statistical hypothesis testing",
+      "Regression model comparison",
+      "Principal component regression",
+      "Naive Bayes classification",
+      "Individual applicant predictions",
+      "Bulk CSV upload",
+      "Adjustable feature weights",
+      "Applicant ranking and shortlisting",
+      "Radar profile visualizations",
+      "Downloadable analytical reports",
+    ],
+
+    contributions: [],
+
+    workflow: [
+      "Graduate Applicant Dataset",
+      "Data Preparation",
+      "Statistical Analysis",
+      "Predictive Model Comparison",
+      "Applicant Prediction",
+      "Ranking and Shortlisting",
+      "Interactive R Shiny Application",
+    ],
+
+    metrics: [
+      { value: "400", label: "Applicant Records" },
+      { value: "PCA", label: "Analytical Technique" },
+      { value: "R Shiny", label: "Application Framework" },
+    ],
+
+    screenshots: [
+      {
+        src: "/projects/project9.png",
+        caption: "NEXTGENEDU AI admission analysis application",
+      },
+    ],
+  },
+};
+
+// Retrieve extended information for a project
+export const getProjectDetails = (slug) => {
+  return projectDetails[slug] || null;
+};

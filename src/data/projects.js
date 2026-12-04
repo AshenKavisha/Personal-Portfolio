@@ -1,12 +1,14 @@
 
- // Single source of truth for every project.
- // featured: true -> shown on the home page
- // link: ""       -> hides the live-demo icon
- // github: ""     -> hides the GitHub icon
+// Single source of truth for every project.
+// slug: unique URL identifier
+// featured: true -> shown on the home page
+// link: ""       -> hides the live-demo icon
+// github: ""     -> hides the GitHub icon
 
 export const projects = [
   {
     title: "AssignmentService",
+    slug: "assignment-service",
     category: "Web Development",
     description:
       "Full-stack assignment management platform with role-based dashboards for students, faculty, and administrators. Features include assignment creation/submission, automated handover notifications, grading workflows, and administrative controls for course management.",
@@ -24,6 +26,7 @@ export const projects = [
   },
   {
     title: "Bank Marketing – Term Deposit Prediction & Call Planner",
+    slug: "bank-marketing-prediction",
     category: "AI & Machine Learning",
     description:
       "Group machine learning project that helps a bank call centre decide which customers to phone first. Predicts who is likely to subscribe to a term deposit and ranks customers into 10 priority groups, using the UCI Bank Marketing dataset (45,211 records). My part: feature engineering and preprocessing, creating 8 new features and narrowing 68 encoded columns down to the 30 most informative. Also deployed the live Streamlit app with demo customers and CSV upload.",
@@ -44,6 +47,7 @@ export const projects = [
   },
   {
     title: "Dog Breed Classifier",
+    slug: "dog-breed-classifier",
     category: "AI & Machine Learning",
     description:
       "CNN-based image classifier distinguishing between 5 dog breeds (Golden Retriever, Labrador, German Shepherd, Poodle, Beagle) with 92% accuracy. Trained on 926 labeled images using transfer learning with MobileNetV2 architecture and data augmentation techniques.",
@@ -61,6 +65,7 @@ export const projects = [
   },
   {
     title: "E-Library Mobile App",
+    slug: "e-library-mobile-app",
     category: "Mobile Development",
     description:
       "Cross-platform mobile e-library application for browsing, borrowing, and managing digital book collections. Features include user authentication, book search/filtering, digital checkout/return system, reading progress tracking, and admin dashboard for inventory management.",
@@ -78,6 +83,7 @@ export const projects = [
   },
   {
     title: "NASA APOD Gallery",
+    slug: "nasa-apod-gallery",
     category: "Web Development",
     description:
       "Full-stack ASP.NET Core MVC web application that integrates NASA's Astronomy Picture of the Day (APOD) API to fetch and display astronomy images and videos. Features SQL Server database storage using raw ADO.NET, duplicate prevention, parameterized SQL queries, and a responsive Bootstrap gallery.",
@@ -96,6 +102,7 @@ export const projects = [
   },
   {
     title: "CI/CD Pipeline – React + Node.js on AWS",
+    slug: "cicd-pipeline-aws",
     category: "DevOps",
     description:
       "End-to-end automated CI/CD pipeline for a full-stack React, Node.js, and PostgreSQL application deployed on AWS EC2. Integrated GitHub webhooks, Jenkins automation, SonarQube code quality analysis, Docker containerization, Docker Hub image publishing, and SSH-based deployment across three dedicated EC2 instances.",
@@ -116,6 +123,7 @@ export const projects = [
   },
   {
     title: "IPO Listing Profitability Prediction",
+    slug: "ipo-profitability-prediction",
     category: "AI & Machine Learning",
     description:
       "A 5-layer feedforward neural network predicting IPO listing profitability on listing day, trained on 318 Indian IPOs from 2015-2023. Achieved 87% accuracy using technical indicators, market sentiment, and macroeconomic features as input variables.",
@@ -133,6 +141,7 @@ export const projects = [
   },
   {
     title: "Real-time Chat Application",
+    slug: "real-time-chat-application",
     category: "Web Development",
     description:
       "Full-featured real-time chat application with room-based messaging, user authentication, message persistence, and typing indicators. Built using WebSocket technology for low-latency communication and responsive design for mobile/desktop use.",
@@ -150,6 +159,7 @@ export const projects = [
   },
   {
     title: "Retail Banking Data Warehouse & BI Solution",
+    slug: "retail-banking-dwbi",
     category: "Data Science & Analytics",
     description:
       "End-to-end retail banking data warehousing and business intelligence solution built using the Czech Financial Dataset. Features include ETL pipelines, a dimensional data warehouse with transaction and loan fact tables, incremental data loading, SQL-based data marts for financial analysis, data validation and reconciliation, and interactive Power BI dashboards for transaction trends, cash flow, and regional loan performance.",
@@ -169,6 +179,7 @@ export const projects = [
   },
   {
     title: "NEXTGENEDU AI – University Admission Analysis",
+    slug: "nextgenedu-ai",
     category: "Data Science & Analytics",
     description:
       "University admission analysis and decision-support application built using 400 graduate applicant records. Combines statistical testing, regression model comparison, PCA regression, and Naive Bayes classification. Features include individual predictions, bulk CSV uploads, adjustable feature weights, applicant ranking, percentage and seat-based interview shortlisting, radar profiles, downloadable reports, and visual explanations of analytical findings.",
@@ -189,6 +200,10 @@ export const projects = [
   },
 ];
 
+// ==========================================
+// PROJECT FILTERING
+// ==========================================
+
 // Dynamically generate project categories
 export const projectCategories = [
   "All",
@@ -206,6 +221,7 @@ export const projectTechnologies = [
     )
   ).sort((a, b) => a.localeCompare(b)),
 ];
+
 // Map skill names to existing project technology tags
 export const technologyAliases = {
   "Express.js": "Express",
@@ -225,4 +241,45 @@ export const getProjectsBySkill = (skillName) => {
   return projects.filter((project) =>
     project.tags.includes(technology)
   );
+};
+
+// ==========================================
+// PROJECT DETAILS
+// ==========================================
+
+// Find an individual project using its URL slug
+export const getProjectBySlug = (slug) => {
+  return projects.find(
+    (project) => project.slug === slug
+  );
+};
+
+// Find related projects based on category and technologies
+export const getRelatedProjects = (currentProject, limit = 3) => {
+  if (!currentProject) return [];
+
+  return projects
+    .filter(
+      (project) => project.slug !== currentProject.slug
+    )
+    .map((project) => {
+      const sharedTechnologies = project.tags.filter(
+        (tag) => currentProject.tags.includes(tag)
+      ).length;
+
+      const sameCategory =
+        project.category === currentProject.category;
+
+      const score =
+        sharedTechnologies + (sameCategory ? 3 : 0);
+
+      return {
+        project,
+        score,
+      };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((item) => item.project);
 };
