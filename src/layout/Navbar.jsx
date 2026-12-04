@@ -9,6 +9,7 @@ const navLinks = [
   { to: "/#about", label: "About" },
   { to: "/all-projects", label: "Projects" },
   { to: "/#experience", label: "Experience" },
+  { to: "/#certifications", label: "Certifications" },
   { to: "/#contact", label: "Contact Me" },
 ];
 
@@ -58,17 +59,18 @@ export const Navbar = () => {
         </div>
 
         {/* CTA Button */}
-        <div className="hidden md:block">
-          <Link to="/#contact">
-            <Button size="sm">Contact Me</Button>
-          </Link>
-        </div>
-
+<div className="hidden md:block">
+  <Button as={Link} to="/#contact" size="sm">
+    Contact Me
+  </Button>
+</div>
         {/* Mobile Menu Button */}
         <button
           className="md:hidden p-2 text-foreground cursor-pointer"
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          aria-label="Toggle menu"
+          type="button"
+aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -89,9 +91,14 @@ export const Navbar = () => {
               </Link>
             ))}
 
-            <Link to="/#contact" onClick={() => setIsMobileMenuOpen(false)}>
-              <Button className="w-full">Contact Me</Button>
-            </Link>
+            <Button
+  as={Link}
+  to="/#contact"
+  onClick={() => setIsMobileMenuOpen(false)}
+  className="w-full"
+>
+  Contact Me
+</Button>
           </div>
         </div>
       )}

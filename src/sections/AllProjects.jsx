@@ -38,18 +38,16 @@ export const AllProjects = () => {
         </div>
 
         <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <a
-            href="https://github.com/AshenKavisha"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block"
-          >
-            <AnimatedBorderButton>
-              View GitHub Profile
-              <ArrowUpRight className="w-5 h-5" />
-            </AnimatedBorderButton>
-          </a>
-        </div>
+  <AnimatedBorderButton
+    as="a"
+    href="https://github.com/AshenKavisha"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    View GitHub Profile
+    <ArrowUpRight className="w-5 h-5" />
+  </AnimatedBorderButton>
+</div>
       </div>
     </section>
   );

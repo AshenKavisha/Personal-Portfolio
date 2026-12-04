@@ -33,13 +33,11 @@ export const Projects = () => {
         </div>
 
         <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <Link to="/all-projects" className="inline-block">
-            <AnimatedBorderButton>
-              View All Projects
-              <ArrowUpRight className="w-5 h-5" />
-            </AnimatedBorderButton>
-          </Link>
-        </div>
+  <AnimatedBorderButton as={Link} to="/all-projects">
+    View All Projects
+    <ArrowUpRight className="w-5 h-5" />
+  </AnimatedBorderButton>
+</div>
       </div>
     </section>
   );

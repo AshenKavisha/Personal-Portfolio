@@ -15,6 +15,8 @@ import { AllProjects } from "@/sections/AllProjects";
 import { Experience } from "@/sections/Experience";
 import { Testimonials } from "@/sections/Testimonials";
 import { Contact } from "@/sections/Contact";
+import { Certifications } from "@/sections/Certifications";
+import { AllCertifications } from "@/sections/AllCertifications";
 
 // Scrolls to the #section in the URL, or to the top on a normal page change.
 // React Router doesn't do this on its own.
@@ -53,12 +55,17 @@ function App() {
                   <About />
                   <Projects />
                   <Experience />
+                  <Certifications />
                   <Testimonials />
                   <Contact />
                 </>
               }
             />
             <Route path="/all-projects" element={<AllProjects />} />
+            <Route
+            path="/all-certifications"
+            element={<AllCertifications />}
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
