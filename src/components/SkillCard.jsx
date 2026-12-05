@@ -14,8 +14,7 @@ export const SkillCard = ({ skill }) => {
   // Make dark logos visible on the dark background
   const lightLogo = [
     "GitHub",
-    "Express.js",
-    "Next.js",
+    "Express.js"
   ].includes(skill.name);
 
   // Find projects related to this skill

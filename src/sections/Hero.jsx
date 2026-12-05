@@ -423,12 +423,10 @@ export const Hero = () => {
                         transition-all duration-300
 
                         ${
-                          ["GitHub", "Express.js", "Next.js"].includes(
-                            skill.name
-                          )
-                            ? "brightness-0 invert"
-                            : ""
-                        }
+  ["GitHub", "Express.js"].includes(skill.name)
+    ? "brightness-0 invert"
+    : ""
+}
                       `}
                     />
 
