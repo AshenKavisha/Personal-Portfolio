@@ -1,0 +1,567 @@
+
+/* ==========================================
+   SIDE QUESTS - 3D CAROUSEL
+   ========================================== */
+
+.sq-carousel {
+  --sq-card-width: 210px;
+  --sq-card-height: 290px;
+  --sq-radius: 250px;
+  --sq-perspective: 1100px;
+
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+
+/* ==========================================
+   3D STAGE
+   ========================================== */
+
+.sq-stage {
+  position: relative;
+  width: 100%;
+  height: 520px;
+
+  perspective: var(--sq-perspective);
+  overflow: hidden;
+}
+
+
+/* ==========================================
+   BACKGROUND GLOW
+   ========================================== */
+
+.sq-glow {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 650px;
+  height: 350px;
+
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(32, 178, 166, 0.15),
+    transparent 70%
+  );
+
+  filter: blur(45px);
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   BACKGROUND TYPOGRAPHY
+   ========================================== */
+
+.sq-background-text {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 100%;
+
+  text-align: center;
+  white-space: nowrap;
+
+  font-size: clamp(50px, 12vw, 180px);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+
+  color: rgba(32, 178, 166, 0.035);
+
+  -webkit-text-stroke:
+    1px rgba(32, 178, 166, 0.12);
+
+  user-select: none;
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   ROTATING 3D RING
+   ========================================== */
+
+.sq-ring {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: var(--sq-card-width);
+  height: var(--sq-card-height);
+
+  margin-left: calc(var(--sq-card-width) / -2);
+  margin-top: calc(var(--sq-card-height) / -2);
+
+  transform-style: preserve-3d;
+
+  transform:
+    rotateX(-10deg)
+    rotateY(var(--sq-rotation, 0deg));
+
+  will-change: transform;
+}
+
+
+/* ==========================================
+   INDIVIDUAL CAROUSEL ITEM
+   ========================================== */
+
+.sq-item {
+  position: absolute;
+  inset: 0;
+
+  transform:
+    rotateY(
+      calc(
+        (var(--sq-position) - 1)
+        * (360deg / var(--sq-quantity))
+      )
+    )
+    translateZ(var(--sq-radius));
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+
+/* ==========================================
+   CREATIVE PROJECT CARD
+   ========================================== */
+
+.sq-card {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  padding: 0;
+  overflow: hidden;
+
+  border-radius: 18px;
+  border: 1px solid rgba(32, 178, 166, 0.25);
+
+  background: #141a1f;
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.4);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.sq-card:hover {
+  border-color: rgba(32, 178, 166, 0.9);
+
+  box-shadow:
+    0 0 30px rgba(32, 178, 166, 0.2),
+    0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.sq-card:focus-visible {
+  outline: 2px solid #20b2a6;
+  outline-offset: 4px;
+}
+
+
+/* ==========================================
+   IMAGE AND VIDEO PREVIEWS
+   ========================================== */
+
+.sq-card-media {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.6s ease;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.sq-card:hover .sq-card-media {
+  transform: scale(1.06);
+}
+
+
+/* ==========================================
+   GRADIENT OVERLAY
+   ========================================== */
+
+.sq-card-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(5, 10, 15, 0.98) 0%,
+    rgba(5, 10, 15, 0.7) 22%,
+    transparent 65%
+  );
+
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   MEDIA TYPE LABEL
+   ========================================== */
+
+.sq-type-badge {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 6px 9px;
+
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  background: rgba(15, 20, 24, 0.75);
+  backdrop-filter: blur(10px);
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  pointer-events: none;
+}
+
+
+/* ==========================================
+   CENTER PREVIEW ICON
+   ========================================== */
+
+.sq-preview-icon {
+  position: absolute;
+
+  top: 45%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  background: rgba(15, 20, 24, 0.65);
+  backdrop-filter: blur(8px);
+
+  color: #ffffff;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.3s ease,
+    background 0.3s ease;
+
+  pointer-events: none;
+}
+
+.sq-card:hover .sq-preview-icon,
+.sq-card:focus-visible .sq-preview-icon,
+.sq-card--video .sq-preview-icon {
+  opacity: 1;
+}
+
+.sq-card:hover .sq-preview-icon {
+  background: rgba(32, 178, 166, 0.85);
+}
+
+
+/* ==========================================
+   PROJECT INFORMATION
+   ========================================== */
+
+.sq-card-info {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  padding: 18px;
+
+  pointer-events: none;
+}
+
+.sq-card-category {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #5dd9ce;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sq-card-title {
+  color: #f0f2f5;
+
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sq-card-tools {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #b0bac4;
+
+  font-size: 11px;
+}
+
+
+/* ==========================================
+   CAROUSEL CONTROLS
+   ========================================== */
+
+.sq-controls {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 10px;
+}
+
+.sq-control-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-width: 44px;
+  min-height: 44px;
+
+  padding: 10px 16px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(32, 178, 166, 0.2);
+
+  background: #141a1f;
+  color: #20b2a6;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.sq-control-button:hover {
+  background: rgba(32, 178, 166, 0.12);
+  border-color: rgba(32, 178, 166, 0.6);
+}
+
+.sq-control-button:focus-visible {
+  outline: 2px solid #20b2a6;
+  outline-offset: 3px;
+}
+
+.sq-control-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   CAROUSEL INDICATORS
+   ========================================== */
+
+.sq-indicators {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.sq-indicator {
+  width: 9px;
+  height: 9px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #35414a;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.sq-indicator.active {
+  background: #20b2a6;
+  transform: scale(1.35);
+
+  box-shadow:
+    0 0 12px rgba(32, 178, 166, 0.5);
+}
+
+.sq-indicator:hover {
+  background: #20b2a6;
+}
+
+.sq-indicator:focus-visible {
+  outline: 2px solid #20b2a6;
+  outline-offset: 5px;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .sq-carousel {
+    --sq-card-width: 175px;
+    --sq-card-height: 245px;
+    --sq-radius: 210px;
+    --sq-perspective: 950px;
+  }
+
+  .sq-stage {
+    height: 440px;
+  }
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 640px) {
+  .sq-carousel {
+    --sq-card-width: 125px;
+    --sq-card-height: 185px;
+    --sq-radius: 130px;
+    --sq-perspective: 800px;
+  }
+
+  .sq-stage {
+    height: 340px;
+  }
+
+  .sq-card {
+    border-radius: 12px;
+  }
+
+  .sq-card-info {
+    padding: 10px;
+  }
+
+  .sq-card-title {
+    font-size: 12px;
+  }
+
+  .sq-card-category {
+    font-size: 8px;
+    margin-bottom: 4px;
+  }
+
+  .sq-card-tools {
+    font-size: 9px;
+  }
+
+  .sq-type-badge {
+    top: 8px;
+    right: 8px;
+    font-size: 8px;
+  }
+
+  .sq-preview-icon {
+    width: 34px;
+    height: 34px;
+    opacity: 1;
+  }
+
+  .sq-glow {
+    width: 300px;
+    height: 220px;
+  }
+}
+
+
+/* ==========================================
+   TOUCH DEVICES
+   ========================================== */
+
+@media (hover: none) {
+  .sq-preview-icon {
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================
+   ACCESSIBILITY - REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-card,
+  .sq-card-media,
+  .sq-preview-icon,
+  .sq-control-button,
+  .sq-indicator {
+    transition: none;
+  }
+
+  .sq-card:hover .sq-card-media {
+    transform: none;
+  }
+}

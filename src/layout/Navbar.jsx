@@ -12,6 +12,7 @@ const navLinks = [
   { to: "/#certifications", label: "Certifications" },
   { to: "/#skills", label: "Skills" },
   { to: "/#achievements", label: "Achievements" },
+  { to: "/#side-quests", label: "Side Quests" },
   { to: "/#contact", label: "Contact Me" },
 ];
 

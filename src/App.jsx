@@ -28,6 +28,7 @@ import { Contact } from "@/sections/Contact";
 import { AllProjects } from "@/sections/AllProjects";
 import { AllCertifications } from "@/sections/AllCertifications";
 import { ProjectDetails } from "@/sections/ProjectDetails";
+import { SideQuests } from "@/sections/SideQuests";
 
 
 // ==========================================
@@ -108,6 +109,7 @@ function App() {
                   <Certifications />
                   <Skills />
                   <Achievements />
+                  <SideQuests />
                   <Testimonials />
                   <Contact />
                 </>
