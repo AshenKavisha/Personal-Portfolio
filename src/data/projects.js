@@ -1,9 +1,9 @@
 
 // Single source of truth for every project.
 // slug: unique URL identifier
-// featured: true -> shown on the home page
-// link: ""       -> hides the live-demo icon
-// github: ""     -> hides the GitHub icon
+// featured: eligible for homepage display
+// link: "" -> hides the live-demo icon
+// github: "" -> hides the GitHub icon
 
 export const projects = [
   {
@@ -79,7 +79,7 @@ export const projects = [
     ],
     link: "",
     github: "https://github.com/AshenKavisha/E-LIBRARY-APPLICATION",
-    featured: true,
+    featured: false,
   },
   {
     title: "NASA APOD Gallery",
@@ -100,46 +100,36 @@ export const projects = [
     github: "https://github.com/AshenKavisha/nasa-apod-gallery",
     featured: true,
   },
-  
-{
-  slug: "cicd-pipeline-aws",
-
-  title: "PipelineLab — Interactive CI/CD Playground",
-
-  category: "DevOps",
-
-  description:
-    "A full-stack, cloud-hosted DevOps playground that enables users to create websites using a drag-and-drop visual builder or HTML and CSS editor, then deploy them through an automated GitHub and Jenkins CI/CD pipeline to Oracle Cloud. Features live pipeline monitoring, personal workspaces, deployment history, and public HTTPS website URLs.",
-
-  tags: [
-    "React",
-    "Vite",
-    "Material UI",
-    "Node.js",
-    "Express",
-    "PostgreSQL",
-    "Git",
-    "GitHub",
-    "Jenkins",
-    "Docker",
-    "Docker Hub",
-    "SonarQube",
-    "Nginx",
-    "Linux",
-    "Oracle Cloud",
-    "GrapesJS",
-    "Monaco Editor",
-  ],
-
-  image: "/projects/project6.png",
-
-  link: "https://pipelinelab.duckdns.org",
-
-  github: "https://github.com/AshenKavisha/PipelineLab",
-
-  featured: true,
-},
-
+  {
+    title: "PipelineLab — Interactive CI/CD Playground",
+    slug: "cicd-pipeline-aws",
+    category: "DevOps",
+    description:
+      "Full-stack cloud-hosted educational DevOps playground with a drag-and-drop visual builder, HTML/CSS editor, automated CI/CD, live pipeline monitoring, personal workspaces, deployment history and HTTPS publishing on Oracle Cloud.",
+    image: "/projects/project6.png",
+    tags: [
+      "React",
+      "Vite",
+      "Material UI",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Git",
+      "GitHub",
+      "Jenkins",
+      "Docker",
+      "Docker Hub",
+      "SonarQube",
+      "Nginx",
+      "Linux",
+      "Oracle Cloud",
+      "GrapesJS",
+      "Monaco Editor",
+    ],
+    link: "https://pipelinelab.duckdns.org",
+    github: "https://github.com/AshenKavisha/PipelineLab",
+    featured: true,
+  },
   {
     title: "IPO Listing Profitability Prediction",
     slug: "ipo-profitability-prediction",
@@ -217,34 +207,30 @@ export const projects = [
     github: "https://github.com/IT24102228/University-Admission-Analysis",
     featured: false,
   },
-
-
-{
-  slug: "football-analysis-yolo",
-  title: "AI Football Analysis System",
-  category: "AI & Machine Learning",
-  description:
-    "An AI-powered football analysis system using YOLO and computer vision for player detection, multi-object tracking, automatic team classification, ball possession analysis, and player speed and distance estimation.",
-  tags: [
-    "Python",
-    "YOLO",
-    "Deep Learning",
-    "Computer Vision",
-    "OpenCV",
-    "ByteTrack",
-    "Supervision",
-    "Scikit-learn",
-    "K-Means",
-    "NumPy",
-    "Pandas",
-  ],
-  image: "/projects/project11.png",
-  link: "",
-  github: "https://github.com/AshenKavisha/football-analysis-yolo",
-  featured: true,
-},
-
-
+  {
+    title: "AI Football Analysis System",
+    slug: "football-analysis-yolo",
+    category: "AI & Machine Learning",
+    description:
+      "An AI-powered football analysis system using YOLO and computer vision for player detection, multi-object tracking, automatic team classification, ball possession analysis, and player speed and distance estimation.",
+    image: "/projects/project11.png",
+    tags: [
+      "Python",
+      "YOLO",
+      "Deep Learning",
+      "Computer Vision",
+      "OpenCV",
+      "ByteTrack",
+      "Supervision",
+      "Scikit-learn",
+      "K-Means",
+      "NumPy",
+      "Pandas",
+    ],
+    link: "",
+    github: "https://github.com/AshenKavisha/football-analysis-yolo",
+    featured: true,
+  },
 ];
 
 // ==========================================
@@ -269,14 +255,14 @@ export const projectTechnologies = [
   ).sort((a, b) => a.localeCompare(b)),
 ];
 
-// Map skill names to existing project technology tags
+// Map skill names to project technology tags
 export const technologyAliases = {
   "Express.js": "Express",
   "AWS": "AWS EC2",
   "Jupyter": "Jupyter Notebook",
 };
 
-// Get the corresponding project technology tag
+// Get the corresponding technology tag
 export const getTechnologyTag = (skillName) => {
   return technologyAliases[skillName] || skillName;
 };
@@ -302,7 +288,10 @@ export const getProjectBySlug = (slug) => {
 };
 
 // Find related projects based on category and technologies
-export const getRelatedProjects = (currentProject, limit = 3) => {
+export const getRelatedProjects = (
+  currentProject,
+  limit = 3
+) => {
   if (!currentProject) return [];
 
   return projects
@@ -330,3 +319,19 @@ export const getRelatedProjects = (currentProject, limit = 3) => {
     .slice(0, limit)
     .map((item) => item.project);
 };
+
+// ==========================================
+// HOMEPAGE FEATURED PROJECTS
+// ==========================================
+
+// Display a maximum of six featured projects.
+// Newest added projects appear first.
+// Append future projects to the end of the array.
+
+export const featuredProjects = projects
+  .filter((project) => project.featured)
+  .reverse()
+  .slice(0, 6);
+
+// Automatically identify the latest featured project
+export const latestProject = featuredProjects[0] ?? null;

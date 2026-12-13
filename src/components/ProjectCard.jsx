@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   ArrowRight,
   Star,
+  Globe,
 } from "lucide-react";
 
 import { FaGithub } from "react-icons/fa";
@@ -47,10 +48,14 @@ export const ProjectCard = ({ project, index = 0 }) => {
           opacity-60 pointer-events-none
         " />
 
-        {/* View Project Image Overlay */}
+        {/* ==================================
+            INTERACTIVE IMAGE OVERLAY
+        ================================== */}
+
         <div className="
           absolute inset-0
-          flex items-center justify-center
+          flex flex-wrap items-center justify-center
+          content-center gap-3 p-4
           opacity-100
           [@media(hover:hover)_and_(pointer:fine)]:opacity-0
           group-hover:opacity-100
@@ -58,16 +63,18 @@ export const ProjectCard = ({ project, index = 0 }) => {
           transition-opacity duration-300
         ">
 
+          {/* View Project Button */}
           <Link
             to={`/projects/${project.slug}`}
             aria-label={`View ${project.title} details`}
             title="View Project Details"
             className="
-              inline-flex items-center gap-2
-              px-5 py-3 rounded-full
+              inline-flex items-center justify-center
+              gap-2 px-5 py-3 rounded-full
               glass text-foreground
-              hover:bg-primary
-              hover:text-background
+              text-sm font-medium
+              hover:bg-white/20
+              hover:scale-105
               focus-visible:ring-2
               focus-visible:ring-primary
               transition-all duration-300
@@ -76,6 +83,35 @@ export const ProjectCard = ({ project, index = 0 }) => {
             View Project
             <ArrowUpRight className="w-5 h-5" />
           </Link>
+
+          {/* Go Live Button */}
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit ${project.title} live website`}
+              title="Visit Live Website"
+              className="
+                inline-flex items-center justify-center
+                gap-2 px-5 py-3 rounded-full
+                bg-primary text-background
+                text-sm font-semibold
+                hover:brightness-110
+                hover:scale-105
+                hover:shadow-[0_0_20px_rgba(32,178,166,0.5)]
+                focus-visible:ring-2
+                focus-visible:ring-primary
+                focus-visible:ring-offset-2
+                focus-visible:ring-offset-background
+                transition-all duration-300
+              "
+            >
+              <Globe className="w-4 h-4" />
+              Go Live
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          )}
 
         </div>
 
@@ -99,7 +135,6 @@ export const ProjectCard = ({ project, index = 0 }) => {
         )}
 
       </div>
-
 
       {/* ==================================
           PROJECT INFORMATION
@@ -184,7 +219,6 @@ export const ProjectCard = ({ project, index = 0 }) => {
           ))}
 
         </div>
-
 
         {/* ==================================
             PROJECT ACTION BUTTONS
