@@ -525,6 +525,86 @@ export const projectDetails = {
       },
     ],
   },
+
+    // ==========================================
+  // 10. football-analysis AI
+  // ==========================================
+  
+"football-analysis-yolo": {
+  tagline:
+    "AI-powered football match analysis using deep learning and computer vision.",
+
+  problem:
+    "Manual football match analysis is time-consuming and requires significant effort to track players, identify teams, measure movement, and analyze ball possession.",
+
+  solution:
+    "A computer vision pipeline that processes football match footage using YOLO object detection, ByteTrack tracking, and machine learning techniques to generate annotated match analysis videos.",
+
+  features: [
+    "Football player, referee and ball detection.",
+    "Multi-object tracking using ByteTrack.",
+    "Automatic team classification using K-Means clustering.",
+    "Player tracking ID annotations.",
+    "Ball possession analysis.",
+    "Camera movement estimation and correction.",
+    "Perspective transformation.",
+    "Player speed and distance estimation.",
+    "Annotated football video generation.",
+  ],
+
+  contributions: [],
+
+  workflow: [
+    "Load the input football match video.",
+    "Detect players, referees and the ball using YOLO.",
+    "Track detected objects using ByteTrack.",
+    "Classify players into teams using K-Means clustering.",
+    "Estimate and compensate for camera movement.",
+    "Apply perspective transformation.",
+    "Estimate player speed and distance.",
+    "Analyze team ball possession.",
+    "Generate the annotated output video using OpenCV.",
+  ],
+
+  metrics: [
+    {
+      value: "YOLO",
+      label: "Object Detection",
+    },
+    {
+      value: "ByteTrack",
+      label: "Object Tracking",
+    },
+    {
+      value: "K-Means",
+      label: "Team Classification",
+    },
+    {
+      value: "OpenCV",
+      label: "Video Processing",
+    },
+  ],
+
+  screenshots: [
+    {
+      src: "/projects/project11.png",
+      caption: "AI Football Analysis System",
+    },
+  ],
+
+  
+video: {
+  title: "Football Analysis — Output Demonstration",
+  description:
+    "Watch the processed football match featuring AI-powered player detection, object tracking, team classification, ball possession, speed and distance estimation.",
+  src: "https://res.cloudinary.com/pmshynxr/video/upload/v1797139625/Output_Video_Phase10_Speed_And_Distance.mp4",
+  poster: "/projects/project11.png",
+  type: "video/mp4",
+},
+
+},
+
+
 };
 
 // Retrieve extended information for a project

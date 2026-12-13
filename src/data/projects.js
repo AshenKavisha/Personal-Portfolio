@@ -217,6 +217,34 @@ export const projects = [
     github: "https://github.com/IT24102228/University-Admission-Analysis",
     featured: false,
   },
+
+
+{
+  slug: "football-analysis-yolo",
+  title: "AI Football Analysis System",
+  category: "AI & Machine Learning",
+  description:
+    "An AI-powered football analysis system using YOLO and computer vision for player detection, multi-object tracking, automatic team classification, ball possession analysis, and player speed and distance estimation.",
+  tags: [
+    "Python",
+    "YOLO",
+    "Deep Learning",
+    "Computer Vision",
+    "OpenCV",
+    "ByteTrack",
+    "Supervision",
+    "Scikit-learn",
+    "K-Means",
+    "NumPy",
+    "Pandas",
+  ],
+  image: "/projects/project11.png",
+  link: "",
+  github: "https://github.com/AshenKavisha/football-analysis-yolo",
+  featured: true,
+},
+
+
 ];
 
 // ==========================================

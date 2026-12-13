@@ -3,7 +3,9 @@ const ICON_BASE =
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
 
 export const skills = [
-  // Programming Languages
+  // ==================================
+  // PROGRAMMING LANGUAGES
+  // ==================================
   {
     id: 1,
     name: "Python",
@@ -44,7 +46,9 @@ export const skills = [
     logo: `${ICON_BASE}/cplusplus/cplusplus-original.svg`,
   },
 
-  // Frontend Development
+  // ==================================
+  // FRONTEND DEVELOPMENT
+  // ==================================
   {
     id: 7,
     name: "React",
@@ -81,8 +85,22 @@ export const skills = [
     categories: ["Frontend Development"],
     logo: `${ICON_BASE}/bootstrap/bootstrap-original.svg`,
   },
+  {
+    id: 37,
+    name: "Vite",
+    categories: ["Frontend Development"],
+    logo: `${ICON_BASE}/vitejs/vitejs-original.svg`,
+  },
+  {
+    id: 38,
+    name: "Material UI",
+    categories: ["Frontend Development"],
+    logo: `${ICON_BASE}/materialui/materialui-original.svg`,
+  },
 
-  // Backend Development
+  // ==================================
+  // BACKEND DEVELOPMENT
+  // ==================================
   {
     id: 13,
     name: "Node.js",
@@ -108,7 +126,9 @@ export const skills = [
     logo: `${ICON_BASE}/dotnetcore/dotnetcore-original.svg`,
   },
 
-  // Mobile Development
+  // ==================================
+  // MOBILE DEVELOPMENT
+  // ==================================
   {
     id: 17,
     name: "React Native",
@@ -116,7 +136,9 @@ export const skills = [
     logo: `${ICON_BASE}/react/react-original.svg`,
   },
 
-  // Databases
+  // ==================================
+  // DATABASES
+  // ==================================
   {
     id: 18,
     name: "MongoDB",
@@ -142,7 +164,9 @@ export const skills = [
     logo: `${ICON_BASE}/microsoftsqlserver/microsoftsqlserver-original.svg`,
   },
 
-  // AI & Data Science
+  // ==================================
+  // AI & DATA SCIENCE
+  // ==================================
   {
     id: 22,
     name: "TensorFlow",
@@ -191,8 +215,34 @@ export const skills = [
     categories: ["AI & Data Science"],
     logo: "https://api.iconify.design/logos/microsoft-power-bi.svg",
   },
+  {
+    id: 39,
+    name: "YOLO",
+    categories: ["AI & Data Science"],
+    logo: "https://api.iconify.design/simple-icons/ultralytics.svg?color=%2300BFFF",
+  },
+  {
+    id: 40,
+    name: "OpenCV",
+    categories: ["AI & Data Science"],
+    logo: `${ICON_BASE}/opencv/opencv-original.svg`,
+  },
+  {
+    id: 41,
+    name: "ByteTrack",
+    categories: ["AI & Data Science"],
+    logo: "https://api.iconify.design/lucide/scan-line.svg?color=%2320b2a6",
+  },
+  {
+    id: 42,
+    name: "Supervision",
+    categories: ["AI & Data Science"],
+    logo: "https://api.iconify.design/simple-icons/roboflow.svg?color=%236F42C1",
+  },
 
-  // DevOps & Tools
+  // ==================================
+  // DEVOPS & TOOLS
+  // ==================================
   {
     id: 30,
     name: "Docker",
@@ -235,7 +285,29 @@ export const skills = [
     categories: ["DevOps & Tools"],
     logo: `${ICON_BASE}/sonarqube/sonarqube-original.svg`,
   },
+  {
+    id: 43,
+    name: "Nginx",
+    categories: ["DevOps & Tools"],
+    logo: `${ICON_BASE}/nginx/nginx-original.svg`,
+  },
+  {
+    id: 44,
+    name: "Linux",
+    categories: ["DevOps & Tools"],
+    logo: `${ICON_BASE}/linux/linux-original.svg`,
+  },
+  {
+    id: 45,
+    name: "Oracle Cloud",
+    categories: ["DevOps & Tools"],
+    logo: `${ICON_BASE}/oracle/oracle-original.svg`,
+  },
 ];
+
+// ==================================
+// DYNAMIC SKILL CATEGORIES
+// ==================================
 
 export const skillCategories = [
   "All",

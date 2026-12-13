@@ -35,6 +35,8 @@ import { getProjectDetails } from "@/data/projectDetails";
 
 import { ProjectCard } from "@/components/ProjectCard";
 
+import { ProjectVideo } from "../components/ProjectVideo";
+
 
 // ==========================================
 // REUSABLE SECTION HEADING
@@ -578,7 +580,10 @@ export const ProjectDetails = () => {
             {project.description}
           </p>
         </div>
-
+          
+          {details?.video?.src && (
+  <ProjectVideo video={details.video} />
+)}
 
         {/* ==================================
             PROBLEM AND SOLUTION
