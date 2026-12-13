@@ -100,27 +100,46 @@ export const projects = [
     github: "https://github.com/AshenKavisha/nasa-apod-gallery",
     featured: true,
   },
-  {
-    title: "CI/CD Pipeline – React + Node.js on AWS",
-    slug: "cicd-pipeline-aws",
-    category: "DevOps",
-    description:
-      "End-to-end automated CI/CD pipeline for a full-stack React, Node.js, and PostgreSQL application deployed on AWS EC2. Integrated GitHub webhooks, Jenkins automation, SonarQube code quality analysis, Docker containerization, Docker Hub image publishing, and SSH-based deployment across three dedicated EC2 instances.",
-    image: "/projects/project6.png",
-    tags: [
-      "AWS EC2",
-      "Jenkins",
-      "Docker",
-      "SonarQube",
-      "GitHub",
-      "PostgreSQL",
-      "React",
-      "Node.js",
-    ],
-    link: "",
-    github: "https://github.com/AshenKavisha/CI-CD-pipeline-sample-project",
-    featured: true,
-  },
+  
+{
+  slug: "cicd-pipeline-aws",
+
+  title: "PipelineLab — Interactive CI/CD Playground",
+
+  category: "DevOps",
+
+  description:
+    "A full-stack, cloud-hosted DevOps playground that enables users to create websites using a drag-and-drop visual builder or HTML and CSS editor, then deploy them through an automated GitHub and Jenkins CI/CD pipeline to Oracle Cloud. Features live pipeline monitoring, personal workspaces, deployment history, and public HTTPS website URLs.",
+
+  tags: [
+    "React",
+    "Vite",
+    "Material UI",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Git",
+    "GitHub",
+    "Jenkins",
+    "Docker",
+    "Docker Hub",
+    "SonarQube",
+    "Nginx",
+    "Linux",
+    "Oracle Cloud",
+    "GrapesJS",
+    "Monaco Editor",
+  ],
+
+  image: "/projects/project6.png",
+
+  link: "https://pipelinelab.duckdns.org",
+
+  github: "https://github.com/AshenKavisha/PipelineLab",
+
+  featured: true,
+},
+
   {
     title: "IPO Listing Profitability Prediction",
     slug: "ipo-profitability-prediction",

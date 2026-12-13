@@ -255,53 +255,74 @@ export const projectDetails = {
   // 06. CI/CD PIPELINE
   // ==========================================
 
-  "cicd-pipeline-aws": {
-    tagline:
-      "Automated application delivery using Jenkins, Docker, SonarQube, and AWS.",
+  
+"cicd-pipeline-aws": {
+  tagline:
+    "Build, customize and deploy websites through a real automated CI/CD pipeline.",
 
-    problem:
-      "Manual application deployment can introduce repetitive tasks, inconsistent environments, and delays in delivering software updates.",
+  problem:
+    "Learning DevOps and CI/CD can be challenging for beginners because it requires configuring multiple tools, managing servers, understanding deployment workflows, and connecting different technologies.",
 
-    solution:
-      "An automated CI/CD pipeline that integrates source control, code quality analysis, containerization, image publishing, and cloud deployment.",
+  solution:
+    "PipelineLab provides an interactive, cloud-hosted learning environment where users can create websites, trigger real automated deployments, monitor pipeline execution, and publish their websites through Oracle Cloud without manually configuring the underlying infrastructure.",
 
-    features: [
-      "GitHub webhook integration",
-      "Jenkins pipeline automation",
-      "SonarQube code quality analysis",
-      "Docker containerization",
-      "Docker Hub image publishing",
-      "SSH-based deployment",
-      "AWS EC2 infrastructure",
-      "React and Node.js application deployment",
-    ],
+  features: [
+    "Drag-and-drop website builder using GrapesJS.",
+    "HTML and CSS code editor using Monaco Editor.",
+    "Personal user accounts and saved website workspaces.",
+    "Automated GitHub commits and Jenkins pipeline execution.",
+    "Live pipeline monitoring with automatic status updates.",
+    "Deployment stage inspection and execution details.",
+    "Deployment history with Git commits and Jenkins build numbers.",
+    "Public HTTPS website publishing on Oracle Cloud.",
+    "Docker-based application containerization.",
+    "SonarQube application source code analysis.",
+    "Integrated visual and code editing experience.",
+    "Public website URL sharing.",
+  ],
 
-    contributions: [],
+  contributions: [],
 
-    workflow: [
-      "GitHub Repository",
-      "GitHub Webhook",
-      "Jenkins Pipeline",
-      "SonarQube Code Analysis",
-      "Docker Image Build",
-      "Docker Hub Publishing",
-      "SSH Deployment",
-      "AWS EC2 Application Hosting",
-    ],
+  workflow: [
+    "Create a website using the visual builder or HTML and CSS editor.",
+    "Apply changes and select Save & Deploy.",
+    "Automatically commit website files to GitHub.",
+    "Trigger the Jenkins deployment pipeline.",
+    "Check out, validate and package website files.",
+    "Archive deployment artifacts.",
+    "Publish the website to Oracle Cloud.",
+    "Access the published website through a public HTTPS URL.",
+    "Monitor pipeline execution and review deployment history.",
+  ],
 
-    metrics: [
-      { value: "3", label: "EC2 Instances" },
-      { value: "CI/CD", label: "Deployment Pipeline" },
-      { value: "Docker", label: "Containerization" },
-    ],
+  metrics: [
+    {
+      value: "2.0",
+      label: "Application Version",
+    },
+    {
+      value: "2",
+      label: "CI/CD Workflows",
+    },
+    {
+      value: "10",
+      label: "Passing Authentication Tests",
+    },
+    {
+      value: "HTTPS",
+      label: "Cloud Website Publishing",
+    },
+  ],
 
-    screenshots: [
-      {
-        src: "/projects/project6.png",
-        caption: "Automated CI/CD pipeline architecture",
-      },
-    ],
-  },
+  screenshots: [
+    {
+      src: "/projects/project6.png",
+      caption:
+        "PipelineLab 2.0 — Interactive CI/CD Playground",
+    },
+  ],
+},
+
 
   // ==========================================
   // 07. IPO PROFITABILITY PREDICTION
