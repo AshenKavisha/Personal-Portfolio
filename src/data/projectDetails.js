@@ -593,14 +593,16 @@ export const projectDetails = {
   ],
 
   
+
 video: {
-  title: "Football Analysis — Output Demonstration",
+  title: "How AI Sees Football — From Pixels to Performance",
   description:
-    "Watch the processed football match featuring AI-powered player detection, object tracking, team classification, ball possession, speed and distance estimation.",
-  src: "https://res.cloudinary.com/pmshynxr/video/upload/v1797139625/Output_Video_Phase10_Speed_And_Distance.mp4",
+    "Explore how I developed the AI Football Analysis System, including its computer vision techniques, development process, technical implementation and final results.",
+  src: "https://res.cloudinary.com/pmshynxr/video/upload/v1798017639/How_Ai_Sees_Football.mp4",
   poster: "/projects/project11.png",
   type: "video/mp4",
 },
+
 
 },
 
